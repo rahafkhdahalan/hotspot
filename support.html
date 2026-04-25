@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسن نت - الدعم الفني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8193C;
+    --red-dark: #B5102A;
+    --red-glow: rgba(232,25,60,0.3);
+    --bg: #0D0D0F;
+    --surface: #161619;
+    --surface2: #1E1E22;
+    --border: rgba(255,255,255,0.07);
+    --text: #F5F5F7;
+    --text-muted: #888898;
+    --green: #25D366;
+    --blue: #2CA5E0;
+    --tel: #4A90D9;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .dot-grid {
+    position: fixed; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+  body::before {
+    content: '';
+    position: fixed; top: -20%; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,25,60,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .wrapper { max-width: 420px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .page-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .back-btn {
+    width: 38px; height: 38px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; text-decoration: none; color: var(--text); transition: all 0.2s;
+  }
+  .back-btn:hover { border-color: var(--red); color: var(--red); }
+  .page-title { font-size: 20px; font-weight: 800; }
+  .page-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  .hero-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px var(--red-glow);
+  }
+  .hero-icon svg { width: 36px; height: 36px; }
+  .hero-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .hero-sub { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* Contact methods */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+  .contact-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item:hover { background: rgba(255,255,255,0.03); }
+  .contact-left { display: flex; align-items: center; gap: 14px; }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .contact-name { font-size: 14px; font-weight: 700; }
+  .contact-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .chevron { color: var(--text-muted); }
+
+  /* FAQ */
+  .faq-section { animation: fadeUp 0.5s 0.3s ease both; }
+  .section-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: var(--red); }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .faq-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 14px; font-weight: 600;
+  }
+  .faq-header:hover { background: rgba(255,255,255,0.03); }
+  .faq-arrow { color: var(--text-muted); transition: transform 0.3s; }
+  .faq-arrow.open { transform: rotate(90deg); color: var(--red); }
+  .faq-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+  }
+  .faq-body.open { max-height: 200px; padding: 0 16px 14px; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .pb { padding-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="dot-grid"></div>
+<div class="wrapper pb">
+
+  <!-- Header -->
+  <div class="page-header">
+    <a class="back-btn" href="alogin.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </a>
+    <div>
+      <div class="page-title">الدعم الفني</div>
+      <div class="page-sub">نحن هنا لمساعدتك في أي وقت</div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </div>
+    <div class="hero-title">تواصل معنا</div>
+    <div class="hero-sub">فريق الدعم الفني متاح 24/7 لمساعدتك<br>وحل أي مشكلة</div>
+  </div>
+
+  <!-- Contact Methods -->
+  <div class="contact-card">
+    <a class="contact-item" href="https://wa.me/966500000000" target="_blank">
+      <div class="contact-left">
+        <div class="contact-icon" style="background: rgba(37,211,102,0.12);">💬</div>
+        <div>
+          <div class="contact-name">واتساب</div>
+          <div class="contact-desc">تواصل معنا عبر واتساب</div>
+        </div>
+      </div>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </a>
+    <a class="contact-item" href="https://t.me/hassannet" target="_blank">
+      <div class="contact-left">
+        <div class="contact-icon" style="background: rgba(44,165,224,0.12);">✈️</div>
+        <div>
+          <div class="contact-name">تيليجرام</div>
+          <div class="contact-desc">تواصل معنا عبر تيليجرام</div>
+        </div>
+      </div>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </a>
+    <a class="contact-item" href="tel:+966500000000">
+      <div class="contact-left">
+        <div class="contact-icon" style="background: rgba(74,144,217,0.12);">📞</div>
+        <div>
+          <div class="contact-name">اتصال مباشر</div>
+          <div class="contact-desc">اتصل بنا مباشرة</div>
+        </div>
+      </div>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="section-title">الأسئلة الشائعة</div>
+
+    <div class="faq-item">
+      <div class="faq-header" onclick="toggleFaq(this)">
+        كيف يمكنني شراء باقة؟
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+      <div class="faq-body">
+        يمكنك شراء باقة عن طريق الضغط على "أسعار الباقات" من الشاشة الرئيسية، ثم اختيار الباقة المناسبة والضغط على "شراء الآن".
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-header" onclick="toggleFaq(this)">
+        طرق الدفع المتاحة؟
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+      <div class="faq-body">
+        نقبل الدفع النقدي، تحويل بنكي، وكروت مسبقة الدفع. يمكنك التواصل معنا لمعرفة المزيد من طرق الدفع.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-header" onclick="toggleFaq(this)">
+        كيف أستعيد كلمة المرور؟
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+      <div class="faq-body">
+        يمكنك التواصل مع فريق الدعم الفني عبر واتساب أو تيليجرام وسيقومون بمساعدتك في استعادة كلمة المرور.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const body = el.nextElementSibling;
+    const arrow = el.querySelector('.faq-arrow');
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.faq-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.faq-arrow').forEach(a => a.classList.remove('open'));
+    if (!isOpen) { body.classList.add('open'); arrow.classList.add('open'); }
+  }
+</script>
+</body>
+</html>
